@@ -1,0 +1,7 @@
+# 本地 SQLite 兜底数据库（不提交）
+admin_yimatong.db
+admin_yimatong.db-journal
+.env
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,476 @@
+/**
+ * 全站按钮（及常用按钮类、select.input）统一点按反馈。
+ * 在 main.ts 中 import；新建页面无需再单独引入。
+ */
+
+button:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled) {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease,
+    background 0.08s ease,
+    opacity 0.08s ease;
+}
+
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled {
+  cursor: not-allowed;
+}
+
+button:active:not(:disabled),
+input[type="button"]:active:not(:disabled),
+input[type="submit"]:active:not(:disabled),
+input[type="reset"]:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.primary-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: inset 0 3px 10px rgba(15, 23, 42, 0.22);
+  filter: brightness(0.96);
+}
+
+.primary-btn:disabled {
+  transform: none;
+}
+
+.secondary-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: #bae6fd;
+  filter: brightness(0.98);
+}
+
+.secondary-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background: #7dd3fc;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.secondary-btn:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+.ghost-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    opacity 0.08s ease,
+    background 0.08s ease;
+}
+
+.ghost-btn:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 8px;
+}
+
+.ghost-btn:active {
+  transform: scale(0.96);
+  opacity: 0.82;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+/* 工衣等弹窗内使用的 .ghost */
+.ghost {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    opacity 0.08s ease,
+    background 0.08s ease;
+}
+
+.ghost:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 8px;
+}
+
+.ghost:active {
+  transform: scale(0.96);
+  opacity: 0.82;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.danger-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.danger-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.danger-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.22);
+  filter: brightness(0.92);
+}
+
+.warn-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.warn-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.warn-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: inset 0 3px 10px rgba(15, 23, 42, 0.2);
+  filter: brightness(0.94);
+}
+
+.warn-btn:disabled {
+  transform: none;
+}
+
+.sync-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.sync-btn:hover:not(:disabled) {
+  background: #bae6fd;
+  filter: brightness(0.98);
+}
+
+.sync-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background: #7dd3fc;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.sync-btn:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+.refresh-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.refresh-btn:hover {
+  background: #bae6fd;
+  filter: brightness(0.98);
+}
+
+.refresh-btn:active {
+  transform: scale(0.96);
+  background: #7dd3fc;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.toggle-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.toggle-btn:hover {
+  filter: brightness(0.97);
+}
+
+.toggle-btn:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.entry-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.entry-btn:hover {
+  filter: brightness(0.97);
+}
+
+.entry-btn:active {
+  transform: scale(0.98);
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.12),
+    inset 0 2px 8px rgba(15, 23, 42, 0.08);
+  filter: brightness(0.95);
+}
+
+.text-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    opacity 0.08s ease,
+    background 0.08s ease;
+}
+
+.text-btn:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 8px;
+}
+
+.text-btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.grant-btn,
+.revoke-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.grant-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.grant-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.18);
+  filter: brightness(0.93);
+}
+
+.revoke-btn:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.revoke-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.12);
+  filter: brightness(0.92);
+}
+
+.grant-btn:disabled,
+.revoke-btn:disabled {
+  transform: none;
+}
+
+.dev-reset-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.dev-reset-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.dev-reset-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.2);
+  filter: brightness(0.92);
+}
+
+.dev-reset-btn:disabled {
+  transform: none;
+}
+
+.back-home-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.back-home-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.back-home-btn:active {
+  transform: scale(0.96);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.nav-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.nav-btn:hover:not(.active) {
+  filter: brightness(0.98);
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.nav-btn.active:active {
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+select.input {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.1s ease,
+    background 0.1s ease,
+    box-shadow 0.1s ease,
+    transform 0.08s ease;
+}
+
+select.input:hover {
+  border-color: #cbd5e1;
+  background: #fafafa;
+}
+
+select.input:active {
+  transform: scale(0.99);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+}
+
+select.input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+}
+
+/* 工衣库存等：与 .refresh-btn 同系的浅蓝按钮 */
+.confirm-btn,
+.reset-btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.08s ease,
+    background 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.confirm-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.18);
+  filter: brightness(0.94);
+}
+
+.reset-btn:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.reset-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+  filter: brightness(0.92);
+}
+
+.filter-select {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.1s ease,
+    background 0.1s ease,
+    box-shadow 0.1s ease,
+    transform 0.08s ease;
+}
+
+.filter-select:hover {
+  border-color: #cbd5e1;
+  background: #fafafa;
+}
+
+.filter-select:active {
+  transform: scale(0.99);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+}
+

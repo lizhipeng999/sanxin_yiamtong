@@ -1,0 +1,1 @@
+import{h as a}from"./http-PRN16gky.js";async function s(){const{data:t}=await a.post("/v1/admin/roles/bootstrap-me");return t.data}async function r(){const{data:t}=await a.post("/v1/admin/roles/revoke-me");return t.data}export{s as b,r};
